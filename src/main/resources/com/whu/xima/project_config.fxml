@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?> <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.whu.xima.controller.ProjectConfigController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+    </padding>
+    <center>
+        <VBox spacing="30.0">
+            <children>
+                <VBox spacing="10.0" style="-fx-border-color: #ced4da; -fx-border-radius: 5; -fx-padding: 15;">
+                    <children>
+                        <Label text="1. 照片数据文件夹路径">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <HBox spacing="10.0">
+                            <children>
+                                <TextField fx:id="photoFolderPathField" editable="false" HBox.hgrow="ALWAYS" />
+                                <Button onAction="#handleSelectPhotoFolder" text="浏 览..." />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <VBox spacing="10.0" style="-fx-border-color: #ced4da; -fx-border-radius: 5; -fx-padding: 15;">
+                    <children>
+                        <Label text="2. 建筑地理范围">
+                            <font>
+                                <Font name="System Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Label text="请先在司空2网页版，使用'地图标注'功能绘制建筑轮廓并命名为'Building_Boundary'。" wrapText="true" />
+                        <Button onAction="#handleSyncBoundary" text="从司空2同步范围" />
+                        <TextArea fx:id="boundaryCoordinatesArea" editable="false" prefHeight="100.0" promptText="同步成功后，建筑范围的GPS坐标将显示在此处..." wrapText="true">
+                            <VBox.margin>
+                                <Insets top="10.0" />
+                            </VBox.margin>
+                        </TextArea>
+                    </children>
+                </VBox>
+
+                <Button maxWidth="Infinity" onAction="#handleSaveConfig" prefHeight="40.0" text="保存所有配置">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Button>
+
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
